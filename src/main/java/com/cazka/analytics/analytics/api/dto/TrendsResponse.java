@@ -28,11 +28,18 @@ public class TrendsResponse {
         private final LocalDate date;
         private final long revenueRp;
         private final BigDecimal energyKwh;
+        private final int sessionsCount;
 
         public DailyTrendItem(LocalDate date, long revenueRp, BigDecimal energyKwh) {
+            this(date, revenueRp, energyKwh, 0);
+        }
+
+        public DailyTrendItem(
+                LocalDate date, long revenueRp, BigDecimal energyKwh, int sessionsCount) {
             this.date = date;
             this.revenueRp = revenueRp;
             this.energyKwh = energyKwh;
+            this.sessionsCount = sessionsCount;
         }
 
         public LocalDate getDate() {
@@ -45,6 +52,10 @@ public class TrendsResponse {
 
         public BigDecimal getEnergyKwh() {
             return energyKwh;
+        }
+
+        public int getSessionsCount() {
+            return sessionsCount;
         }
     }
 
