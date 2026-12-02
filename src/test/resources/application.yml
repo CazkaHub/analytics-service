@@ -28,3 +28,11 @@ cazka:
       issuer: cazka-auth-service
   analytics:
     default-timezone: Asia/Jakarta
+
+management:
+  otlp:
+    metrics:
+      export:
+        enabled: false
+  tracing:
+    enabled: false

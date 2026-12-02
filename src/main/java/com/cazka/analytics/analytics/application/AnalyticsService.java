@@ -274,17 +274,19 @@ public class AnalyticsService {
         Map<LocalDate, DailyAccumulator> byDate = new TreeMap<>();
         for (StationPeriodSummaryJpaEntity row : dailyRows) {
             byDate.computeIfAbsent(row.getPeriodStartDate(), _ -> new DailyAccumulator())
-                    .add(row.getTotalRevenueRp(), row.getTotalEnergyKwh(), row.getTotalTransactions());
+                    .add(
+                            row.getTotalRevenueRp(),
+                            row.getTotalEnergyKwh(),
+                            row.getTotalTransactions());
         }
         List<TrendsResponse.DailyTrendItem> dailyTrends =
                 byDate.entrySet().stream()
-                        .map(
-                                e ->
-                                        new TrendsResponse.DailyTrendItem(
-                                                e.getKey(),
-                                                e.getValue().revenueRp,
-                                                e.getValue().energyKwh,
-                                                e.getValue().sessionsCount))
+                        .map(e ->
+                                new TrendsResponse.DailyTrendItem(
+                                        e.getKey(),
+                                        e.getValue().revenueRp,
+                                        e.getValue().energyKwh,
+                                        e.getValue().sessionsCount))
                         .toList();
 
         List<HourlyTrafficStatJpaEntity> hourlyRows =
